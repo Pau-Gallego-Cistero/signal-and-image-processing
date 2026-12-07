@@ -1,18 +1,19 @@
 # Signal and Image Processing (SIP) Portfolio
 
-Welcome to my Signal and Image Processing repository. I am a 4th-year Physics student at Universidad Europea de Valencia, and this space is dedicated to my computational projects involving data transformation, frequency analysis, and computer vision.
+A collection of computational projects in **signal and image processing**, developed as part of the Physics degree at **Universidad Europea de Valencia**. The work covers the acquisition, transformation and analysis of real-world signals (time-frequency analysis, spectral methods and statistical characterisation) as well as their reconstruction into images, applied to problems ranging from audio to satellite communications.
 
-##  Tech Stack & Tools
-* **Python**
+## 🛠️ Tech Stack & Tools
+* **Python:** NumPy, SciPy, Matplotlib, soundfile
 * **Wolfram Mathematica**
-* **Audio & Image Data Analysis**
+* **Audio, RF & Image Data Analysis**
+* **CAD / 3D design:** OpenSCAD, AutoCAD
 
 ## 📂 Repository Contents
 
 | Topic / Project | Description | Tools Used |
 | :--- | :--- | :--- |
 | **[🎧 Audio_Processing](./Audio_Processing/)** | Mathematical transformations and spectrogram analysis applied to commercial music. | Mathematica |
-| **[🛰️ Satelite project](./Satelite_project/)** | Ongoing project about signal taking and processing from a weather satelite. | Python |
+| **[🛰️ Satellite project](./Satelite_project/)** | Ongoing project to receive and decode Meteor-M2 weather satellite images at 137 MHz: 3D-printed antenna holder design and a first Python processing test on a sample recording. | Python, OpenSCAD |
 
 ---
 *Check out the individual folders above for detailed explanations, code, and visual previews of each project.*
