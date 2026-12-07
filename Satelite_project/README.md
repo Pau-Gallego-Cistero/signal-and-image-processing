@@ -56,7 +56,7 @@ The notebook `signal_test_analysis.ipynb` (in Spanish) covers:
 
 ---
 
-## 🧭 Possible Future Work
+## Possible Future Work
 
 The study leaves a clear path for anyone who wants to continue it:
 
@@ -66,7 +66,7 @@ The study leaves a clear path for anyone who wants to continue it:
 
 ---
 
-## 👥 Authors
+## Authors
 
 - **Pau Gallego Cisteró**
 - **Diego Lopez**
