@@ -13,7 +13,8 @@ A collection of computational projects in **signal and image processing**, devel
 | Topic / Project | Description | Tools Used |
 | :--- | :--- | :--- |
 | **[🎧 Audio_Processing](./Audio_Processing/)** | Mathematical transformations and spectrogram analysis applied to commercial music. | Mathematica |
-| **[🛰️ Satellite project](./Satelite_project/)** | Ongoing project to receive and decode Meteor-M2 weather satellite images at 137 MHz: 3D-printed antenna holder design and a first Python processing test on a sample recording. | Python, OpenSCAD |
+| **[🛰️ Satellite project](./Satelite_project/)** | Feasibility study (with Diego Lopez) on receiving and decoding Meteor-M2 weather satellite images at 137 MHz: 3D-printed antenna holder design and a Python processing test on a sample recording. Concluded at the preliminary phase. | Python, OpenSCAD |
 
 ---
 *Check out the individual folders above for detailed explanations, code, and visual previews of each project.*
+
