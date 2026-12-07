@@ -1,8 +1,8 @@
 # 🛰️ Weather Satellite Reception at 137 MHz
 
-Ongoing project of the **Signal and Image Processing** course (Physics degree, Universidad Europea de Valencia, Fall 2026). The goal is to receive and decode images transmitted by the Russian **Meteor-M2 series** polar-orbiting weather satellites, which broadcast digital LRPT imagery in the VHF band at around **137.9 MHz**, and to process the recorded signal in Python.
+Feasibility study carried out for the **Signal and Image Processing** course (Physics degree, Universidad Europea de Valencia, Fall 2026) in collaboration with **Diego Lopez**. The study explored how to receive and decode images transmitted by the Russian **Meteor-M2 series** polar-orbiting weather satellites, which broadcast digital LRPT imagery in the VHF band at around **137.9 MHz**, and how to process the recorded signal in Python.
 
-The project is being developed in phases. This directory currently contains the work of the **preliminary phase**: the design of the receiving antenna holder and a first processing test on a sample recording.
+> **Project status: concluded at the preliminary phase.** Due to time and budget constraints, the project was not taken beyond this stage. The antenna was designed but not built, and no reception of our own was carried out. This directory documents the work that was completed: the design of the receiving antenna holder and a first processing test on a sample recording.
 
 ---
 
@@ -23,7 +23,7 @@ Meteor-M2 satellite ──► Half-wave dipole ──► RTL-SDR receiver ──
 | :--- | :--- |
 | **[🔧 Antenna_holder](./Antenna_holder/)** | Own design of the 3D-printed holder that joins the two dipole arms, the coaxial cable and the mast. |
 | **[📊 Signal_test](./Signal_test/)** | Jupyter notebook with a first signal processing test on a sample recording, similar to the one the antenna is expected to capture. |
-| `project_pitch_meteor_m2x.pptx` | Presentation used to pitch the project in class. |
+| **[🎤 Project pitch](./project_pitch_meteor_m2x.pptx)** | Presentation used to pitch the project in class (in Spanish). |
 
 ### 🔧 Antenna holder (`Antenna_holder/`)
 
@@ -48,7 +48,7 @@ The notebook `signal_test_analysis.ipynb` (in Spanish) covers:
 3. **Spectrogram:** first minute, Hann window, 4096-point segments with 75 % overlap, power in dB/Hz.
 4. **Statistical characterisation:** mean, standard deviation, skewness, kurtosis and amplitude histogram compared with a normal distribution.
 
-**Result so far:** the sample behaves like broadband noise, with an almost flat spectrum up to ≈ 22 kHz. At a 48 kHz sampling rate the file cannot contain a full LRPT signal (which occupies more than 100 kHz), so it is most likely a demodulated audio product rather than a wideband I/Q recording. The next phases will use the project's own I/Q recordings.
+**Result:** the sample behaves like broadband noise, with an almost flat spectrum up to ≈ 22 kHz. At a 48 kHz sampling rate the file cannot contain a full LRPT signal (which occupies more than 100 kHz), so it is most likely a demodulated audio product rather than a wideband I/Q recording. Reconstructing an image would therefore require a wideband I/Q recording, such as the ones the antenna was designed to capture.
 
 **Sample data source:** SatNOGS Network observation `15159849` (8 October 2026), found through the [OARC VHF satellite wiki](https://wiki.oarc.uk/vhfsatellite-general). Because of its size, the audio file is not stored in this repository: download it from [SatNOGS Network](https://network.satnogs.org/observations/15159849/) and place it in `Signal_test/` to run the notebook.
 
@@ -56,11 +56,20 @@ The notebook `signal_test_analysis.ipynb` (in Spanish) covers:
 
 ---
 
-## 🧭 Next Steps
+## 🧭 Possible Future Work
+
+The study leaves a clear path for anyone who wants to continue it:
 
 - Print the holder, assemble the dipole and check the arm lengths.
 - Make a first reception of a Meteor-M2 pass with the RTL-SDR and SatDump.
-- Extend the Python processing to the project's own I/Q recordings and compare the result with SatDump.
+- Extend the Python processing to wideband I/Q recordings and compare the result with SatDump.
+
+---
+
+## 👥 Authors
+
+- **Pau Gallego Cisteró**
+- **Diego Lopez**
 
 ---
 
