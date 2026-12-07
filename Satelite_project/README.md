@@ -1,10 +1,69 @@
-This directory contains laboratory scripts, exercises, and algorithm implementations developed throughout my Satelite signal capturing project at Universidad Europea de Valencia (Fall 2026).
+# 🛰️ Weather Satellite Reception at 137 MHz
+
+Ongoing project of the **Signal and Image Processing** course (Physics degree, Universidad Europea de Valencia, Fall 2026). The goal is to receive and decode images transmitted by the Russian **Meteor-M2 series** polar-orbiting weather satellites, which broadcast digital LRPT imagery in the VHF band at around **137.9 MHz**, and to process the recorded signal in Python.
+
+The project is being developed in phases. This directory currently contains the work of the **preliminary phase**: the design of the receiving antenna holder and a first processing test on a sample recording.
 
 ---
 
-# 🚧 Under Active Development
+## 📡 Reception Chain
 
-This section is currently being developed as part of my ongoing coursework and computational projects.
+```text
+Meteor-M2 satellite ──► Half-wave dipole ──► RTL-SDR receiver ──► I/Q recording ──► Demodulation & decoding ──► Reconstructed image
+   (VHF, 137.9 MHz)        (137.9 MHz)          (USB)              (computer)        (Python / SatDump)
+```
 
-> *Status: In progress — files and updates are being committed regularly. Check back soon!*
+**Antenna sizing.** For f = 137.9 MHz, the wavelength is λ = c/f ≈ 2.17 m. A half-wave dipole therefore has a total length of λ/2 ≈ 1.09 m, i.e. about 0.54 m per arm (≈ 52 cm with telescopic metal rods, applying a shortening factor of ~0.95).
 
+---
+
+## 📂 Contents
+
+| Item | Description |
+| :--- | :--- |
+| **[🔧 Antenna_holder](./Antenna_holder/)** | Own design of the 3D-printed holder that joins the two dipole arms, the coaxial cable and the mast. |
+| **[📊 Signal_test](./Signal_test/)** | Jupyter notebook with a first signal processing test on a sample recording, similar to the one the antenna is expected to capture. |
+| `project_pitch_meteor_m2x.pptx` | Presentation used to pitch the project in class. |
+
+### 🔧 Antenna holder (`Antenna_holder/`)
+
+The holder is an original design, modelled in **OpenSCAD**, exported to STL and DXF and checked in AutoCAD. It is meant to be printed in **PETG** for outdoor resistance and fixed to a 25 mm PVC mast with cable ties.
+
+| File | Content |
+| :--- | :--- |
+| `antenna_holder_v3.stl` | 3D model ready for printing |
+| `antenna_holder_v3.dxf` | CAD drawing of the part |
+| `antenna_holder_v3.jpeg` | Render of the final design |
+| `antenna_holder_original_design.jpeg` | Reference design that inspired the holder |
+| `dipole_antenna_137MHz_build_guide.pdf` | Bill of materials (≈ €110), assembly steps and receiver setup (in Spanish) |
+
+### 📊 Signal processing test (`Signal_test/`)
+
+Before building the antenna, the processing pipeline was tested on a **sample recording** of a Meteor pass: an audio file (`.ogg`, mono, 48 kHz, ≈ 10.5 min) together with the product metadata (`dataset.json`, `product.cbor`, `telemetry.json`) describing an MSU-MR image (the Meteor imaging radiometer).
+
+The notebook `signal_test_analysis.ipynb` (in Spanish) covers:
+
+1. **File inspection:** structure and contents of the JSON, CBOR and OGG files.
+2. **Time-domain analysis:** full signal and a 20 ms detail.
+3. **Spectrogram:** first minute, Hann window, 4096-point segments with 75 % overlap, power in dB/Hz.
+4. **Statistical characterisation:** mean, standard deviation, skewness, kurtosis and amplitude histogram compared with a normal distribution.
+
+**Result so far:** the sample behaves like broadband noise, with an almost flat spectrum up to ≈ 22 kHz. At a 48 kHz sampling rate the file cannot contain a full LRPT signal (which occupies more than 100 kHz), so it is most likely a demodulated audio product rather than a wideband I/Q recording. The next phases will use the project's own I/Q recordings.
+
+**Sample data source:** SatNOGS Network observation `15159849` (8 October 2026), found through the [OARC VHF satellite wiki](https://wiki.oarc.uk/vhfsatellite-general). Because of its size, the audio file is not stored in this repository: download it from [SatNOGS Network](https://network.satnogs.org/observations/15159849/) and place it in `Signal_test/` to run the notebook.
+
+**Requirements:** `numpy`, `scipy`, `matplotlib`, `soundfile`, `cbor2`.
+
+---
+
+## 🧭 Next Steps
+
+- Print the holder, assemble the dipole and check the arm lengths.
+- Make a first reception of a Meteor-M2 pass with the RTL-SDR and SatDump.
+- Extend the Python processing to the project's own I/Q recordings and compare the result with SatDump.
+
+---
+
+## 🛠️ Tools
+
+[SatDump](https://github.com/SatDump/SatDump) · [RTL-SDR Blog](https://www.rtl-sdr.com/) · [N2YO](https://www.n2yo.com/) (pass prediction) · Python (NumPy, SciPy, Matplotlib) · OpenSCAD · AutoCAD
