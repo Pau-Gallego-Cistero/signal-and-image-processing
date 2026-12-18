@@ -8,17 +8,9 @@ Feasibility study carried out for the **Signal and Image Processing** course (Ph
 
 ## 📡 Reception Chain
 
-```mermaid
-flowchart TB
-    subgraph RX["Reception"]
-        direction LR
-        A["🛰️ <b>Meteor-M2 satellite</b><br/>VHF, 137.9 MHz"] --> B["📡 <b>Half-wave dipole</b><br/>137.9 MHz"] --> C["📻 <b>RTL-SDR receiver</b><br/>USB"]
-    end
-    subgraph PR["Processing"]
-        direction LR
-        D["💾 <b>I/Q recording</b><br/>Computer"] --> E["⚙️ <b>Demodulation and decoding</b><br/>Python / SatDump"] --> G["🖼️ <b>Reconstructed image</b>"]
-    end
-    RX --> PR
+```text
+Meteor-M2 satellite ──► Half-wave dipole ──► RTL-SDR receiver ──► I/Q recording ──► Demodulation & decoding ──► Reconstructed image
+   (VHF, 137.9 MHz)        (137.9 MHz)          (USB)              (computer)        (Python / SatDump)
 ```
 
 **Antenna sizing.** For f = 137.9 MHz, the wavelength is λ = c/f ≈ 2.17 m. A half-wave dipole therefore has a total length of λ/2 ≈ 1.09 m, i.e. about 0.54 m per arm (≈ 52 cm with telescopic metal rods, applying a shortening factor of ~0.95).
